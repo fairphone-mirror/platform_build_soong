@@ -33,8 +33,8 @@ type PathConfig struct {
 
 var Allowed = PathConfig{
 	Symlink: true,
-	Log:     false,
-	Error:   false,
+	Log: false,
+	Error: false,
 }
 
 var Forbidden = PathConfig{
@@ -94,6 +94,9 @@ var Configuration = map[string]PathConfig{
 	"tr":      Allowed,
 	"unzip":   Allowed,
 	"zip":     Allowed,
+
+	// Custom - add perl as its required for kernel compilation
+	"perl":    Log,
 
 	// Host toolchain is removed. In-tree toolchain should be used instead.
 	// GCC also can't find cc1 with this implementation.
