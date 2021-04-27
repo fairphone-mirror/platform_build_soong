@@ -1,0 +1,22 @@
+//start add, liquan.zhou.t2m.
+bootstrap_go_package {
+    name: "soong-t2m_mini",
+    pkgPath: "android/soong/t2m/t2m_mini",
+    deps: [
+        "blueprint",
+        "blueprint-pathtools",
+        "soong",
+        "soong-android",
+        "soong-cc",
+        "soong-genrule",
+    ],
+    srcs: [
+        "t2m_mini.go",
+    ],
+    pluginFor: ["soong_build"],
+}
+
+t2m_mini_defaults {
+    name:"t2m_mini_default",
+}
+//end add, liquan.zhou.t2m
