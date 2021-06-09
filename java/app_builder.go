@@ -29,11 +29,12 @@ import (
 	"android/soong/remoteexec"
 )
 
+// wushaohua add parameter "-p build/target/product/security_release/sign_passwd" for release key
 var (
 	Signapk, SignapkRE = remoteexec.StaticRules(pctx, "signapk",
 		blueprint.RuleParams{
 			Command: `$reTemplate${config.JavaCmd} ${config.JavaVmFlags} -Djava.library.path=$$(dirname ${config.SignapkJniLibrary}) ` +
-				`-jar ${config.SignapkCmd} $flags $certificates $in $out`,
+				`-jar ${config.SignapkCmd} -p build/target/product/security_release/sign_passwd $flags $certificates $in $out`,
 			CommandDeps: []string{"${config.SignapkCmd}", "${config.SignapkJniLibrary}"},
 		},
 		&remoteexec.REParams{Labels: map[string]string{"type": "tool", "name": "signapk"},
