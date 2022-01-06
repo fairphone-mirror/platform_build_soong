@@ -128,6 +128,10 @@ type variableProperties struct {
 		Target_init_vendor_lib struct {
 			Whole_static_libs []string
 		}
+
+		Fp2_use_appops_su struct {
+			Cflags []string
+		}
 	} `android:"arch_variant"`
 }
 
@@ -293,6 +297,8 @@ type productVariables struct {
 	TargetFSConfigGen []string `json:",omitempty"`
 
 	Target_init_vendor_lib  *string `json:",omitempty"`
+
+	Fp2_use_appops_su *bool `json:",omitempty"`
 }
 
 func boolPtr(v bool) *bool {
