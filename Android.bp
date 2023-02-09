@@ -12,6 +12,7 @@ subdirs = [
     "zip",
     "third_party/zip",
     "ui/*",
+    "t2m",
 ]
 
 bootstrap_go_package {
