@@ -869,6 +869,9 @@ func (a *apexBundle) buildUnflattenedApex(ctx android.ModuleContext) {
 		"certificates": pem.String() + " " + key.String(),
 		"flags":        "-a 4096 --align-file-size", //alignment
 	}
+	if ctx.Config().Getenv("BUILD_WITH_RELEASEKEY") == "true" {
+		args["flags"] = "-p " + ctx.Config().Getenv("ANDROID_PW_FILE") + " " + args["flags"]
+	}
 	implicits := android.Paths{pem, key}
 	if ctx.Config().UseRBE() && ctx.Config().IsEnvTrue("RBE_SIGNAPK") {
 		rule = java.SignapkRE

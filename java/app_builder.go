@@ -33,7 +33,7 @@ var (
 	Signapk, SignapkRE = pctx.RemoteStaticRules("signapk",
 		blueprint.RuleParams{
 			Command: `rm -f $out && $reTemplate${config.JavaCmd} ${config.JavaVmFlags} -Djava.library.path=$$(dirname ${config.SignapkJniLibrary}) ` +
-				`-jar ${config.SignapkCmd} $flags $certificates $in $out`,
+				`-jar ${config.SignapkCmd} $signpasswd $flags $certificates $in $out`,
 			CommandDeps: []string{"${config.SignapkCmd}", "${config.SignapkJniLibrary}"},
 		},
 		&remoteexec.REParams{Labels: map[string]string{"type": "tool", "name": "signapk"},
@@ -42,7 +42,7 @@ var (
 			OutputFiles:     []string{"$outCommaList"},
 			ToolchainInputs: []string{"${config.JavaCmd}"},
 			Platform:        map[string]string{remoteexec.PoolKey: "${config.REJavaPool}"},
-		}, []string{"flags", "certificates"}, []string{"implicits", "outCommaList"})
+		}, []string{"signpasswd", "flags", "certificates"}, []string{"implicits", "outCommaList"})
 )
 
 var combineApk = pctx.AndroidStaticRule("combineApk",
@@ -88,6 +88,11 @@ func SignAppPackage(ctx android.ModuleContext, signedApk android.WritablePath, u
 		certificateArgs = append(certificateArgs, c.Pem.String(), c.Key.String())
 		deps = append(deps, c.Pem, c.Key)
 	}
+	var signpasswd []string
+	if ctx.Config().Getenv("BUILD_WITH_RELEASEKEY") == "true" {
+		signpasswd = append(signpasswd, "-p", ctx.Config().Getenv("ANDROID_PW_FILE"))
+	}
+
 	outputFiles := android.WritablePaths{signedApk}
 	var flags []string
 	if v4SignatureFile != nil {
@@ -108,6 +113,7 @@ func SignAppPackage(ctx android.ModuleContext, signedApk android.WritablePath, u
 	args := map[string]string{
 		"certificates": strings.Join(certificateArgs, " "),
 		"flags":        strings.Join(flags, " "),
+		"signpasswd":   strings.Join(signpasswd, " "),
 	}
 	if ctx.Config().UseRBE() && ctx.Config().IsEnvTrue("RBE_SIGNAPK") {
 		rule = SignapkRE
