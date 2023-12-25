@@ -490,6 +490,8 @@ type productVariables struct {
 
 	GenerateAidlNdkPlatformBackend bool `json:",omitempty"`
 
+        IncludeTags []string `json:",omitempty"`
+
 	ForceMultilibFirstOnDevice bool `json:",omitempty"`
 }
 
