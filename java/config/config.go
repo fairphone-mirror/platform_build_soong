@@ -150,6 +150,14 @@ func init() {
 
 	pctx.HostBinToolVariable("GenKotlinBuildFileCmd", "gen-kotlin-build-file")
 
+	pctx.VariableFunc("SignReleaseKey", func(ctx android.PackageVarContext) string {
+		return ctx.Config().Getenv("BUILD_WITH_RELEASEKEY")
+	})
+
+	pctx.VariableFunc("SignPasswdFile", func(ctx android.PackageVarContext) string {
+		return ctx.Config().Getenv("ANDROID_PW_FILE")
+	})
+
 	pctx.SourcePathVariable("JarArgsCmd", "build/soong/scripts/jar-args.sh")
 	pctx.SourcePathVariable("PackageCheckCmd", "build/soong/scripts/package-check.sh")
 	pctx.HostBinToolVariable("ExtractJarPackagesCmd", "extract_jar_packages")
