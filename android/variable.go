@@ -249,6 +249,8 @@ type ProductVariables struct {
 	Platform_base_os                       *string  `json:",omitempty"`
 	Platform_version_last_stable           *string  `json:",omitempty"`
 	Platform_version_known_codenames       *string  `json:",omitempty"`
+	Display_datetime					   *string  `json:",omitempty"`
+	Display_fpversion 					   *string  `json:",omitempty"`
 
 	DeviceName                            *string  `json:",omitempty"`
 	DeviceProduct                         *string  `json:",omitempty"`

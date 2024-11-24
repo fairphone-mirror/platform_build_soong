@@ -145,6 +145,8 @@ func (p *buildinfoPropModule) GenerateAndroidBuildActions(ctx ModuleContext) {
 	}
 
 	cmd.FlagWithArg("--platform-base-os=", config.PlatformBaseOS())
+	cmd.FlagWithArg("--display-datetime=", config.Displaydatetime())
+	cmd.FlagWithArg("--display-fpversion=", config.Displayfpversion())
 	cmd.FlagWithArg("--platform-display-version=", config.PlatformDisplayVersionName())
 	cmd.FlagWithArg("--platform-min-supported-target-sdk-version=", config.PlatformMinSupportedTargetSdkVersion())
 	cmd.FlagWithInput("--platform-preview-sdk-fingerprint-file=", ApiFingerprintPath(ctx))

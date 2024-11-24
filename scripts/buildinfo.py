@@ -40,6 +40,8 @@ def parse_args():
   parser.add_argument('--device', required=True)
   parser.add_argument("--display-build-number", action='store_true')
   parser.add_argument('--platform-base-os', required=True)
+  parser.add_argument('--display-datetime', required=True)
+  parser.add_argument('--display-fpversion', required=True)
   parser.add_argument('--platform-display-version', required=True)
   parser.add_argument('--platform-min-supported-target-sdk-version', required=True)
   parser.add_argument('--platform-preview-sdk-fingerprint-file',
@@ -97,12 +99,12 @@ def main():
 
       # Dev. branches should have DISPLAY_BUILD_NUMBER set
       if option.display_build_number:
-        print(f"ro.build.display.id?={option.build_id}.{build_number} {option.build_keys}")
+        print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
       else:
-        print(f"ro.build.display.id?={option.build_id} {option.build_keys}")
+        print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
     else:
       # Non-user builds should show detailed build information (See build desc above)
-      print(f"ro.build.display.id?={build_desc}")
+      print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}-userdebug.{option.display_datetime}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")

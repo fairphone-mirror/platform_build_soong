@@ -905,6 +905,14 @@ func (c *config) PlatformVersionKnownCodenames() string {
 	return String(c.productVariables.Platform_version_known_codenames)
 }
 
+func (c *config) Displaydatetime() string {
+	return String(c.productVariables.Display_datetime)
+}
+
+func (c *config) Displayfpversion() string {
+	return String(c.productVariables.Display_fpversion)
+}
+
 func (c *config) MinSupportedSdkVersion() ApiLevel {
 	return uncheckedFinalApiLevel(21)
 }
