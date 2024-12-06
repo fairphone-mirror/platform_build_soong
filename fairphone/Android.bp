@@ -1,0 +1,20 @@
+bootstrap_go_package {
+    name: "soong-fairphone_mini",
+    pkgPath: "android/soong/fairphone/fairphone_mini",
+    deps: [
+        "blueprint",
+        "blueprint-pathtools",
+        "soong",
+        "soong-android",
+        "soong-cc",
+        "soong-genrule",
+    ],
+    srcs: [
+        "fairphone_mini.go",
+    ],
+    pluginFor: ["soong_build"],
+}
+
+fairphone_mini_defaults {
+    name:"fairphone_mini_default",
+}
