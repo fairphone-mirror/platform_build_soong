@@ -16,6 +16,7 @@ subdirs = [
     "zip",
     "third_party/zip",
     "ui/*",
+    "fairphone",
 ]
 
 bootstrap_go_package {
