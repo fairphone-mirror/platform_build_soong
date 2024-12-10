@@ -105,9 +105,6 @@ def main():
     else:
       # Non-user builds should show detailed build information (See build desc above)
       print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}-userdebug.{option.display_datetime}")
-
-    #Add by shaopan.tang 2024-11-12 FP5V-60 IMS user agent
-    print(f"ro.vendor.build.software.version={ro.build.display.id}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")
