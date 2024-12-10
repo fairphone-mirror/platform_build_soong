@@ -92,6 +92,7 @@ def main():
     else:
       print(f"ro.build.id?={option.build_id}")
 
+    #Add Begin by shaopan.tang 2024-11-12 FP5V-60 IMS user agent
     # ro.build.display.id is shown under Settings -> About Phone
     if option.build_variant == "user":
       # User builds should show:
@@ -100,11 +101,15 @@ def main():
       # Dev. branches should have DISPLAY_BUILD_NUMBER set
       if option.display_build_number:
         print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
+        print(f"ro.vendor.build.software.version?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
       else:
         print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
+        print(f"ro.vendor.build.software.version?=FP5.{build_number}.{option.display_fpversion}.{option.display_datetime}")
     else:
       # Non-user builds should show detailed build information (See build desc above)
       print(f"ro.build.display.id?=FP5.{build_number}.{option.display_fpversion}-userdebug.{option.display_datetime}")
+      print(f"ro.vendor.build.software.version?=FP5.{build_number}.{option.display_fpversion}-userdebug.{option.display_datetime}")
+    #Add End by shaopan.tang 2024-11-12 FP5V-60 IMS user agent
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")
