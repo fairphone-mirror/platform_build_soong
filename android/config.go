@@ -1027,7 +1027,11 @@ func (c *config) BuildKeys() string {
 	if defaultCert == "" || defaultCert == filepath.Join(testKeyDir, "testkey") {
 		return "test-keys"
 	}
-	return "dev-keys"
+	if c.Getenv("BUILD_WITH_RELEASEKEY") == "true" {
+		return "release-keys"
+	} else {
+		return "dev-keys"
+	}
 }
 
 func (c *config) ApexKeyDir(ctx ModuleContext) SourcePath {
