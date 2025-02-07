@@ -265,6 +265,8 @@ type ProductVariables struct {
 	DeviceMaxPageSizeSupported            *string  `json:",omitempty"`
 	DeviceNoBionicPageSizeMacro           *bool    `json:",omitempty"`
 
+	Fairphone_rel_type                    *string  `json:",omitempty"`
+
 	VendorApiLevel             *string `json:",omitempty"`
 	VendorApiLevelPropOverride *string `json:",omitempty"`
 

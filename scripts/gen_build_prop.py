@@ -54,6 +54,7 @@ def parse_args():
   parser.add_argument("--build-thumbprint-file", type=argparse.FileType("r"))
   parser.add_argument("--build-username", required=True)
   parser.add_argument("--date-file", required=True, type=argparse.FileType("r"))
+  parser.add_argument('--release-type', required=True)
   parser.add_argument("--platform-preview-sdk-fingerprint-file", required=True, type=argparse.FileType("r"))
   parser.add_argument("--prop-files", action="append", type=argparse.FileType("r"), default=[])
   parser.add_argument("--product-config", required=True, type=argparse.FileType("r"))
@@ -87,6 +88,9 @@ def parse_args():
   raw_date = args.date_file.read().strip()
   config["Date"] = subprocess.check_output(["date", "-d", f"@{raw_date}"], text=True).strip()
   config["DateUtc"] = subprocess.check_output(["date", "-d", f"@{raw_date}", "+%s"], text=True).strip()
+
+  config["ReleaseType"] = args.release_type
+  config["DateTime"] = subprocess.check_output(["date", "-d", f"@{config['DateUtc']}", "+%Y%m%d%H%M%S"], env={"TZ": "Europe/Amsterdam"}, text=True).strip()
 
   # build_desc is human readable strings that describe this build. This has the same info as the
   # build fingerprint.
@@ -196,6 +200,10 @@ def generate_build_info(args):
   else:
     # Non-user builds should show detailed build information (See build desc above)
     print(f"ro.build.display.id?={config['BuildDesc']}")
+  if config["BuildVariant"] == "user":
+    print(f"ro.build.display.id?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['BuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
+  else:
+    print(f"ro.build.display.id?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['BuildNumber']}.{config['DateTime']}.debug")
   print(f"ro.build.version.incremental={config['BuildNumber']}")
   print(f"ro.build.version.sdk={config['Platform_sdk_version']}")
   print(f"ro.build.version.sdk_full={config['Platform_sdk_version_full']}")
