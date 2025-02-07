@@ -134,6 +134,8 @@ func (p *buildinfoPropModule) GenerateAndroidBuildActions(ctx ModuleContext) {
 	// us to rebuild.
 	cmd.FlagWithArg("--date-file=", ctx.Config().Getenv("BUILD_DATETIME_FILE"))
 
+	cmd.FlagWithArg("--release-type=", config.FairphoneRelType())
+
 	if len(config.ProductLocales()) > 0 {
 		cmd.FlagWithArg("--default-locale=", config.ProductLocales()[0])
 	}

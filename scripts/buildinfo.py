@@ -35,6 +35,7 @@ def parse_args():
   parser.add_argument('--build-variant', required=True)
   parser.add_argument('--cpu-abis', action='append', required=True)
   parser.add_argument('--date-file', required=True, type=argparse.FileType('r'))
+  parser.add_argument('--release-type', required=True)
   parser.add_argument('--default-locale')
   parser.add_argument('--default-wifi-channels', action='append', default=[])
   parser.add_argument('--device', required=True)
@@ -71,6 +72,7 @@ def main():
   raw_date = option.date_file.read().strip()
   date = subprocess.check_output(["date", "-d", f"@{raw_date}"], text=True).strip()
   date_utc = subprocess.check_output(["date", "-d", f"@{raw_date}", "+%s"], text=True).strip()
+  build_datetime = subprocess.check_output(["date", "-d", f"@{date_utc}", "+%Y%m%d%H%M%S"], env={"TZ": "Europe/Amsterdam"}, text=True).strip()
 
   # build_desc is human readable strings that describe this build. This has the same info as the
   # build fingerprint.
@@ -90,6 +92,7 @@ def main():
     else:
       print(f"ro.build.id?={option.build_id}")
 
+    '''
     # ro.build.display.id is shown under Settings -> About Phone
     if option.build_variant == "user":
       # User builds should show:
@@ -103,6 +106,11 @@ def main():
     else:
       # Non-user builds should show detailed build information (See build desc above)
       print(f"ro.build.display.id?={build_desc}")
+    '''
+    if option.build_variant == "userdebug":
+      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{build_number}.{build_datetime}.debug")
+    else:
+      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{build_number}.{build_datetime}.{option.build_variant}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")

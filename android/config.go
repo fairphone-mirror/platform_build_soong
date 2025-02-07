@@ -897,6 +897,10 @@ func (c *config) PlatformBaseOS() string {
 	return String(c.productVariables.Platform_base_os)
 }
 
+func (c *config) FairphoneRelType() string {
+	return String(c.productVariables.Fairphone_rel_type)
+}
+
 func (c *config) PlatformVersionLastStable() string {
 	return String(c.productVariables.Platform_version_last_stable)
 }
