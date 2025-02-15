@@ -266,6 +266,7 @@ type ProductVariables struct {
 	DeviceNoBionicPageSizeMacro           *bool    `json:",omitempty"`
 
 	Fairphone_rel_type                    *string  `json:",omitempty"`
+	Fairphone_build_number                *string  `json:",omitempty"`
 
 	VendorApiLevel             *string `json:",omitempty"`
 	VendorApiLevelPropOverride *string `json:",omitempty"`
