@@ -36,6 +36,7 @@ def parse_args():
   parser.add_argument('--cpu-abis', action='append', required=True)
   parser.add_argument('--date-file', required=True, type=argparse.FileType('r'))
   parser.add_argument('--release-type', required=True)
+  parser.add_argument('--fairphone-build-number', required=True)
   parser.add_argument('--default-locale')
   parser.add_argument('--default-wifi-channels', action='append', default=[])
   parser.add_argument('--device', required=True)
@@ -108,9 +109,9 @@ def main():
       print(f"ro.build.display.id?={build_desc}")
     '''
     if option.build_variant == "userdebug":
-      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{build_number}.{build_datetime}.debug")
+      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.debug")
     else:
-      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{build_number}.{build_datetime}.{option.build_variant}")
+      print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.{option.build_variant}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")

@@ -135,6 +135,7 @@ func (p *buildinfoPropModule) GenerateAndroidBuildActions(ctx ModuleContext) {
 	cmd.FlagWithArg("--date-file=", ctx.Config().Getenv("BUILD_DATETIME_FILE"))
 
 	cmd.FlagWithArg("--release-type=", config.FairphoneRelType())
+	cmd.FlagWithArg("--fairphone-build-number=", config.FairphoneBuildNumber())
 
 	if len(config.ProductLocales()) > 0 {
 		cmd.FlagWithArg("--default-locale=", config.ProductLocales()[0])

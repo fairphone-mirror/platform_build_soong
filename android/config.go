@@ -901,6 +901,10 @@ func (c *config) FairphoneRelType() string {
 	return String(c.productVariables.Fairphone_rel_type)
 }
 
+func (c *config) FairphoneBuildNumber() string {
+	return String(c.productVariables.Fairphone_build_number)
+}
+
 func (c *config) PlatformVersionLastStable() string {
 	return String(c.productVariables.Platform_version_last_stable)
 }
