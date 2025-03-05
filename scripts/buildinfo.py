@@ -110,8 +110,10 @@ def main():
     '''
     if option.build_variant == "userdebug":
       print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.debug")
+      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}")
     else:
       print(f"ro.build.display.id?=FPS.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.{option.build_variant}")
+      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")
