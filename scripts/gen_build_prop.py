@@ -199,13 +199,13 @@ def generate_build_info(args):
     #   print(f"ro.build.display.id?={config['BuildId']}.{config['BuildNumber']} {config['BuildKeys']}")
     # else:
     #   print(f"ro.build.display.id?={config['BuildId']} {config['BuildKeys']}")
-    print(f"ro.build.display.id?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
-    print(f"ro.vendor.build.software.version?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
+    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
+    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
   else:
     # Non-user builds should show detailed build information (See build desc above)
     # print(f"ro.build.display.id?={config['BuildDesc']}")
-    print(f"ro.build.display.id?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
-    print(f"ro.vendor.build.software.version?=FPS.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
+    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
+    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
   print(f"ro.build.version.incremental={config['BuildNumber']}")
   print(f"ro.build.version.sdk={config['Platform_sdk_version']}")
   print(f"ro.build.version.sdk_full={config['Platform_sdk_version_full']}")
