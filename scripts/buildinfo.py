@@ -73,7 +73,6 @@ def main():
   raw_date = option.date_file.read().strip()
   date = subprocess.check_output(["date", "-d", f"@{raw_date}"], text=True).strip()
   date_utc = subprocess.check_output(["date", "-d", f"@{raw_date}", "+%s"], text=True).strip()
-  build_datetime = subprocess.check_output(["date", "-d", f"@{date_utc}", "+%Y%m%d%H%M%S"], env={"TZ": "Europe/Amsterdam"}, text=True).strip()
 
   # build_desc is human readable strings that describe this build. This has the same info as the
   # build fingerprint.
@@ -109,11 +108,11 @@ def main():
       print(f"ro.build.display.id?={build_desc}")
     '''
     if option.build_variant == "userdebug":
-      print(f"ro.build.display.id?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.debug")
-      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.debug")
+      print(f"ro.build.display.id?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.debug")
+      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.debug")
     else:
-      print(f"ro.build.display.id?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}.{option.build_variant}")
-      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}.{build_datetime}")
+      print(f"ro.build.display.id?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}")
+      print(f"ro.vendor.build.software.version?=FP6.{option.release_type}.{option.platform_version}.{option.fairphone_build_number}")
     print(f"ro.build.version.incremental={build_number}")
     print(f"ro.build.version.sdk={option.platform_sdk_version}")
     print(f"ro.build.version.preview_sdk={option.platform_preview_sdk_version}")
