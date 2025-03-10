@@ -92,7 +92,6 @@ def parse_args():
 
   config["ReleaseType"] = args.release_type
   config["FPBuildNumber"] = args.fairphone_build_number
-  config["DateTime"] = subprocess.check_output(["date", "-d", f"@{config['DateUtc']}", "+%Y%m%d%H%M%S"], env={"TZ": "Europe/Amsterdam"}, text=True).strip()
 
   # build_desc is human readable strings that describe this build. This has the same info as the
   # build fingerprint.
@@ -199,13 +198,13 @@ def generate_build_info(args):
     #   print(f"ro.build.display.id?={config['BuildId']}.{config['BuildNumber']} {config['BuildKeys']}")
     # else:
     #   print(f"ro.build.display.id?={config['BuildId']} {config['BuildKeys']}")
-    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
-    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.{config['BuildVariant']}")
+    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}")
+    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}")
   else:
     # Non-user builds should show detailed build information (See build desc above)
     # print(f"ro.build.display.id?={config['BuildDesc']}")
-    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
-    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.{config['DateTime']}.debug")
+    print(f"ro.build.display.id?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.debug")
+    print(f"ro.vendor.build.software.version?=FP6.{config['ReleaseType']}.{config['Platform_version_name']}.{config['FPBuildNumber']}.debug")
   print(f"ro.build.version.incremental={config['BuildNumber']}")
   print(f"ro.build.version.sdk={config['Platform_sdk_version']}")
   print(f"ro.build.version.sdk_full={config['Platform_sdk_version_full']}")
