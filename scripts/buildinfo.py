@@ -151,8 +151,8 @@ def main():
       print(f"ro.product.locale={option.default_locale}")
     print(f"ro.wifi.channels={' '.join(option.default_wifi_channels)}")
 
-    print(f"# ro.build.product is obsolete; use ro.product.device")
-    print(f"ro.build.product={option.device}")
+    #print(f"# ro.build.product is obsolete; use ro.product.device")
+    #print(f"ro.build.product={option.device}")
 
     print(f"# Do not try to parse description or thumbprint")
     print(f"ro.build.description?={build_desc}")
