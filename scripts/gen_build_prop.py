@@ -123,16 +123,23 @@ def generate_common_build_props(args):
 
   if partition == "system":
     print(f"ro.product.{partition}.brand={config['SystemBrand']}")
-    print(f"ro.product.{partition}.device={config['SystemDevice']}")
+    print(f"ro.product.{partition}.device={config['SystemOverrideNDevice']}")
     print(f"ro.product.{partition}.manufacturer={config['SystemManufacturer']}")
     print(f"ro.product.{partition}.model={config['SystemModel']}")
-    print(f"ro.product.{partition}.name={config['SystemName']}")
+    print(f"ro.product.{partition}.name={config['SystemOverrideName']}")
   else:
-    print(f"ro.product.{partition}.brand={config['ProductBrand']}")
-    print(f"ro.product.{partition}.device={config['DeviceName']}")
-    print(f"ro.product.{partition}.manufacturer={config['ProductManufacturer']}")
-    print(f"ro.product.{partition}.model={config['ProductModel']}")
-    print(f"ro.product.{partition}.name={config['DeviceProduct']}")
+    if partition == "product":
+      print(f"ro.product.{partition}.brand={config['ProductBrand']}")
+      print(f"ro.product.{partition}.device={config['SystemOverrideNDevice']}")
+      print(f"ro.product.{partition}.manufacturer={config['ProductManufacturer']}")
+      print(f"ro.product.{partition}.model={config['ProductOverrideModel']}")
+      print(f"ro.product.{partition}.name={config['SystemOverrideName']}")
+    else:
+      print(f"ro.product.{partition}.brand={config['ProductBrand']}")
+      print(f"ro.product.{partition}.device={config['DeviceName']}")
+      print(f"ro.product.{partition}.manufacturer={config['ProductManufacturer']}")
+      print(f"ro.product.{partition}.model={config['ProductModel']}")
+      print(f"ro.product.{partition}.name={config['DeviceProduct']}")
 
   if partition != "system":
     if config["ProductModelForAttestation"]:
