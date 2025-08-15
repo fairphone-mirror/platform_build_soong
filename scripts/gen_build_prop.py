@@ -251,8 +251,8 @@ def generate_build_info(args):
     print(f"ro.product.locale={config['ProductLocales'][0]}")
   print(f"ro.wifi.channels={' '.join(config['ProductDefaultWifiChannels'])}")
 
-  print(f"# ro.build.product is obsolete; use ro.product.device")
-  print(f"ro.build.product={config['DeviceName']}")
+  #print(f"# ro.build.product is obsolete; use ro.product.device")
+  #print(f"ro.build.product={config['DeviceName']}")
 
   print(f"# Do not try to parse description or thumbprint")
   print(f"ro.build.description?={config['BuildDesc']}")
