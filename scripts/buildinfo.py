@@ -121,7 +121,7 @@ def main():
     print(f"ro.build.version.release_or_codename={option.platform_version}")
     print(f"ro.build.version.release_or_preview_display={option.platform_display_version}")
     print(f"ro.build.version.security_patch={option.platform_security_patch}")
-    print(f"ro.build.version.base_os={option.platform_base_os}")
+    print(f"ro.build.version.base_os=Fairphone/FP5/FP5:15/AQ3A.240912.001/VT2I:user/release-keys")
     print(f"ro.build.version.min_supported_target_sdk={option.platform_min_supported_target_sdk_version}")
     print(f"ro.build.date={date}")
     print(f"ro.build.date.utc={date_utc}")
