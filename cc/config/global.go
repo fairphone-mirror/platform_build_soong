@@ -646,7 +646,7 @@ func setSdclangVars() {
 		if err := decoder.Decode(&aeConfig); err == nil {
 			sdclangAEFlag = aeConfig.SDCLANG_AE_FLAG
 		} else {
-			panic(err)
+			fmt.Println(err)
 		}
 	}
 
@@ -707,7 +707,7 @@ func setSdclangVars() {
 				fmt.Println("Clang SA is not enabled")
 			}
 		} else {
-			panic(err)
+			fmt.Println(err)
 		}
 	} else {
 		fmt.Println(err)
@@ -722,7 +722,7 @@ func setSdclangVars() {
 
 	// Sanity check SDCLANG_PATH
 	if envPath := os.Getenv("SDCLANG_PATH"); sdclangPath == "" && envPath == "" {
-		panic("SDCLANG_PATH can not be empty")
+		fmt.Println("SDCLANG_PATH can not be empty")
 	}
 
 	// Override SDCLANG_PATH if the variable is set in the environment
